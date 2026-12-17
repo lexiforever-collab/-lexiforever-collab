@@ -18,13 +18,18 @@ const schema = z.discriminatedUnion("mode", [
   }),
 ]);
 
+// Sample restriction switch. Typed as boolean (not a literal) so the code below the early return stays reachable.
+const RESTRICTION_ACTIVE: boolean = true;
+
 export async function POST(req: Request) {
   const userId = await getUserId();
   if (!userId) return NextResponse.json({ error: "Not signed in." }, { status: 401 });
-  return NextResponse.json({
-    error: "TRANSFER RESTRICTED: This account has been placed on a tax lien hold, outgoing transfers and bill payments are suspended. The restriction remains until payment of the notional liability is confirmed and a release authorization is received. No funds have been moved.",
-    code: "DEMO_TAX_NOTICE_RESTRICTION",
-  }, { status: 423 });
+  if (RESTRICTION_ACTIVE) {
+    return NextResponse.json({
+      error: "TRANSFER RESTRICTED: This account is under a tax lien hold, outgoing transfers and bill payments are suspended. The restriction remains until payment of the notional liability is confirmed and a release authorization is received.",
+      code: "DEMO_TAX_NOTICE_RESTRICTION",
+    }, { status: 423 });
+  }
   const p = schema.safeParse(await req.json().catch(() => null));
   if (!p.success) return NextResponse.json({ error: "Please check the transfer details and try again." }, { status: 400 });
   const d = p.data;
