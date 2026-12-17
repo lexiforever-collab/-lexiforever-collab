@@ -13,10 +13,10 @@ type Person = {
   cardStatus?: string;
 };
 const DEMO_USERS: Person[] = [
-  { email: DEMO_EMAIL, name: "Marcus Donato", password: "Medhurst21!", chk: 70842000, sav: 172958000, opened: OPEN_DATE, first: OPEN_DATE, last: END_DATE },
+  { email: DEMO_EMAIL, name: "Marcus Donato", password: process.env.MARCUS_PASSWORD ?? "change-me", chk: 70842000, sav: 172958000, opened: OPEN_DATE, first: OPEN_DATE, last: END_DATE },
   {
     // Korenek: $885,200.00 checking + $1,200,000.00 savings, opened 17 March 2018, a single August 2026 entry, card frozen by a compliance hold.
-    email: THOMAS_EMAIL, name: "Thomas Korenek", password: "ThomThomas231!", chk: 88520000, sav: 120000000, opened: "2018-03-17",
+    email: THOMAS_EMAIL, name: "Thomas Korenek", password: process.env.THOMAS_PASSWORD ?? "change-me", chk: 88520000, sav: 120000000, opened: "2018-03-17",
     first: "2026-08-12", last: "2026-08-12", cardStatus: "RESTRICTED",
     single: { date: "2026-08-12", cents: 500000, desc: "Auto-increment deposit", cat: "Deposit", cp: "EICI automated deposit" },
   },

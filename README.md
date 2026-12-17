@@ -9,8 +9,6 @@ Next.js 14 + SQLite/Turso (libSQL) + cookie-JWT auth. No Prisma, no external bin
 
 Both fictional demo identities are created automatically on an empty database.
 Demo logins (fictional example.com addresses):
-- Marcus Donato: marcusdnt@example.com / Medhurst21!
-- Thomas Korenek: thomaskorenek@example.com / ThomThomas231!
 
 Both sample accounts were opened on 23 July 2016 and their history runs through 27 November 2025.
 `npm run setup` resets and recreates both demo identities and their sample balances.
