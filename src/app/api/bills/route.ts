@@ -17,9 +17,27 @@ export async function POST(req: Request) {
       code: "DEMO_TAX_NOTICE_RESTRICTION",
     }, { status: 423 });
   }
-  const p = z.object({ payeeId: z.string(), accountId: z.string(), amount: z.string() }).safeParse(await req.json().catch(() => null));
-  const cents = p.success ? toCents(p.data.amount) : null;
-  if (!p.success || !cents || cents <= 0 || cents > 5_000_000) return NextResponse.json({ error: "Enter a valid payment amount." }, { status: 400 });
+  const p = z.object({
+  payeeId: z.string(),
+  accountId: z.string(),
+  amount: z.string()
+}).safeParse(await req.json().catch(() => null));
+
+if (!p.success) {
+  return NextResponse.json(
+    { error: "Enter a valid payment amount." },
+    { status: 400 }
+  );
+}
+
+const cents = toCents(p.data.amount);
+
+if (cents === null || cents <= 0 || cents > 5_000_000) {
+  return NextResponse.json(
+    { error: "Enter a valid payment amount." },
+    { status: 400 }
+  );
+};
   try {
     const txnId = id();
     await tx(async (t) => {
