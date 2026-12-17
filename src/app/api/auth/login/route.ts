@@ -29,10 +29,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     // Keep the API response parseable while leaving the underlying cause in the server log.
-    console.error("Login API error:", error);
-    return NextResponse.json(
-      { error: "The sign-in service encountered a server error. Check the development-server terminal and database configuration." },
-      { status: 500 },
-    );
+    const msg = error instanceof Error ? error.message : String(error);
+return NextResponse.json({ error: `Sign-in unavailable: ${msg.replace(/(libsql|https?|file):\/\/\S+/gi, "[address]").slice(0, 160)}` }, { status: 500 });
   }
 }
