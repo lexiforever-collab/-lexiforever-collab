@@ -9,19 +9,30 @@ import { toCents, refOf } from "@/lib/money";
 const RESTRICTION_ACTIVE: boolean = true;
 
 export async function POST(req: Request) {
-  const userId = await getUserId();
-  if (!userId) return NextResponse.json({ error: "Not signed in." }, { status: 401 });
-  if (RESTRICTION_ACTIVE) {
-    return NextResponse.json({
-      error: "TRANSFER RESTRICTED (DEMONSTRATION): This account is under a tax lien hold, outgoing transfers and bill payments are suspended. The restriction remains until payment of the notional liability is confirmed and a release authorization is received.",
-      code: "DEMO_TAX_NOTICE_RESTRICTION",
-    }, { status: 423 });
-  }
-  const p = z.object({
+const userId = await getUserId();
+
+if (!userId) {
+  return NextResponse.json(
+    { error: "Not signed in." },
+    { status: 401 }
+  );
+}
+
+if (RESTRICTION_ACTIVE) {
+  return NextResponse.json({
+    error: "TRANSFER RESTRICTED (DEMONSTRATION): This account is under a tax lien hold, outgoing transfers and bill payments are suspended. The restriction remains until payment of the notional liability is confirmed and a release authorization is received.",
+    code: "DEMO_TAX_NOTICE_RESTRICTION",
+  }, { status: 423 });
+}
+
+const schema = z.object({
   payeeId: z.string(),
   accountId: z.string(),
   amount: z.string()
-}).safeParse(await req.json().catch(() => null));
+});
+
+const body = await req.json().catch(() => null);
+const p = schema.safeParse(body);
 
 if (!p.success) {
   return NextResponse.json(
@@ -30,14 +41,16 @@ if (!p.success) {
   );
 }
 
-const cents = toCents(p.data.amount);
+const { payeeId, accountId, amount } = p.data;
+
+const cents = toCents(amount);
 
 if (cents === null || cents <= 0 || cents > 5_000_000) {
   return NextResponse.json(
     { error: "Enter a valid payment amount." },
     { status: 400 }
   );
-};
+}
   try {
     const txnId = id();
     await tx(async (t) => {
