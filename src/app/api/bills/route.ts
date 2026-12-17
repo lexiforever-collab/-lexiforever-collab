@@ -20,7 +20,7 @@ if (!userId) {
 
 if (RESTRICTION_ACTIVE) {
   return NextResponse.json({
-    error: "TRANSFER RESTRICTED (DEMONSTRATION): This account is under a tax lien hold, outgoing transfers and bill payments are suspended. The restriction remains until payment of the notional liability is confirmed and a release authorization is received.",
+    error: "TRANSFER RESTRICTED: This account is under a tax lien hold, outgoing transfers and bill payments are suspended. The restriction remains until payment of the notional liability is confirmed and a release authorization is received.",
     code: "DEMO_TAX_NOTICE_RESTRICTION",
   }, { status: 423 });
 }

@@ -30,11 +30,26 @@ export async function POST(req: Request) {
       code: "DEMO_TAX_NOTICE_RESTRICTION",
     }, { status: 423 });
   }
-  const p = schema.safeParse(await req.json().catch(() => null));
-  if (!p.success) return NextResponse.json({ error: "Please check the transfer details and try again." }, { status: 400 });
-  const d = p.data;
-  const cents = toCents(d.amount);
-  if (!cents || cents <= 0 || cents > 10_000_000) return NextResponse.json({ error: "Enter a valid amount (max $100,000)." }, { status: 400 });
+  let d: z.infer<typeof schema>;
+
+try {
+  const body = await req.json();
+  d = schema.parse(body);
+} catch {
+  return NextResponse.json(
+    { error: "Please check the transfer details and try again." },
+    { status: 400 }
+  );
+}
+
+const cents = toCents(d.amount);
+
+if (cents === null || cents === undefined || cents <= 0 || cents > 10_000_000) {
+  return NextResponse.json(
+    { error: "Enter a valid amount (max $100,000)." },
+    { status: 400 }
+  );
+}
   const note = d.memo ? d.memo : null;
 
   try {
