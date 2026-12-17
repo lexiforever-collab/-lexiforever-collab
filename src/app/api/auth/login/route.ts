@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
-import { one } from "@/lib/db";
+const { one } = await import("@/lib/db");
 import { createSession } from "@/lib/auth";
 
 const schema = z.object({ email: z.string().trim().toLowerCase().email(), password: z.string().min(1) });
