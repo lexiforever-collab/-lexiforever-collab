@@ -17,8 +17,8 @@ export function NoticeBody({ prefix, onClose }: { prefix: string; onClose: () =>
         <div><dt>Resolution Status</dt><dd>Payment Required</dd></div>
         <div><dt>Sample Liability Shown</dt><dd>USD $17,540.00</dd></div>
       </dl>
-      <p><strong>Payment Notice:</strong> The outstanding tax liability must be settled with the relevant tax authority. The account restriction remains in effect pending confirmation of payment and receipt of an official release authorization.</p>
-      <p>Please contact the appropriate tax authority for payment instructions and resolution of this matter.</p>
+      <p><strong>Payment Notice:</strong> The outstanding tax liability must be settled with the relevant authority. The account restriction remains in effect pending confirmation of payment and receipt of an official release authorization.</p>
+      <p>Please contact the appropriate EICI authority for payment instructions or visit our branch.</p>
       <p className="tn-demo"></p>
       <p className="tn-sign">Compliance Department</p>
     </>
